@@ -4,12 +4,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Powered Q&A</title>
+    <title>Document Q&A</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <h1>Ask your document</h1>
-    <p>Paste a document and ask a question about it.</p>
+    <main class="home">
+        <h1>What should we work on?</h1>
+
+        <div class="composer">
+            <textarea id="question" placeholder="Ask a question about your document"
+                aria-label="Your question"></textarea>
+
+            <div class="composer-tools">
+                <label class="attach-button" for="document">
+                    <span class="plus">+</span>
+                    <span>Add a document</span>
+                </label>
+
+                <input id="document" type="file" accept=".txt,.md" hidden>
+
+                <button class="send-button" type="button" aria-label="Send question">
+                    ↑
+                </button>
+            </div>
+        </div>
+
+        <nav class="quick-actions" aria-label="Quick actions">
+            <button type="button">＋ Add a document</button>
+            <button type="button">Example questions</button>
+        </nav>
+    </main>
 </body>
 
 </html>
