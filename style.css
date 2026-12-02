@@ -1,7 +1,15 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    background: #171717;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(55, 126, 245, 0.55), transparent 38%),
+        radial-gradient(ellipse at 85% 25%, rgba(180, 75, 220, 0.5), transparent 35%),
+        radial-gradient(ellipse at 55% 90%, rgba(242, 117, 120, 0.4), transparent 40%),
+        #17172b;
     color: #f5f5f5;
     font-family: Arial, sans-serif;
 }
@@ -17,7 +25,7 @@ body {
 
 .eyebrow {
     margin: 0 0 14px;
-    color: #aaa;
+    color: #e0d8ff;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -33,7 +41,7 @@ h1 {
 .intro {
     max-width: 540px;
     margin: 0 0 34px;
-    color: #b7b7b7;
+    color: #e0ddec;
     line-height: 1.5;
     text-align: center;
 }
@@ -41,9 +49,11 @@ h1 {
 .composer {
     width: min(850px, 100%);
     padding: 18px 20px 14px;
-    border: 1px solid #454545;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 28px;
-    background: #303030;
+    background: rgba(35, 34, 51, 0.88);
+    box-shadow: 0 16px 48px rgba(10, 8, 30, 0.25);
+    backdrop-filter: blur(12px);
 }
 
 textarea {
@@ -61,7 +71,7 @@ textarea {
 }
 
 textarea::placeholder {
-    color: #929292;
+    color: #b8b5c5;
 }
 
 .composer-tools,
@@ -79,7 +89,7 @@ textarea::placeholder {
 .quick-actions button {
     border: 0;
     background: transparent;
-    color: #e5e5e5;
+    color: #f0edf7;
     font: inherit;
     cursor: pointer;
 }
@@ -101,10 +111,14 @@ textarea::placeholder {
     height: 48px;
     border: 0;
     border-radius: 50%;
-    background: #4d78c5;
+    background: #6b8cff;
     color: white;
     font-size: 27px;
     cursor: pointer;
+}
+
+.send-button:hover {
+    background: #829dff;
 }
 
 .quick-actions {
@@ -113,13 +127,14 @@ textarea::placeholder {
     flex-wrap: wrap;
     margin-top: 12px;
     padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 18px;
-    background: #252525;
+    background: rgba(35, 34, 51, 0.72);
 }
 
 .quick-actions button {
     padding: 10px 14px;
-    border: 1px solid #454545;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 20px;
     font-size: 14px;
 }
