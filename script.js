@@ -6,6 +6,9 @@ GlobalWorkerOptions.workerSrc =
 
 const documentInput = document.getElementById("document");
 const fileName = document.getElementById("file-name");
+const questionInput = document.getElementById("question");
+const sendButton = document.getElementById("send-button");
+const answerArea = document.getElementById("answer");
 
 let documentText = "";
 
@@ -52,3 +55,52 @@ documentInput.addEventListener("change", async () => {
         fileName.textContent = "Could not read this file.";
     }
 });
+
+sendButton.addEventListener("click", () => {
+    const question = questionInput.value.trim();
+
+    if (!documentText.trim()) {
+        answerArea.textContent = "Add study material first.";
+        return;
+    }
+
+    if (!question) {
+        answerArea.textContent = "Type a question first.";
+        return;
+    }
+
+    const answer = findAnswer(question, documentText);
+    answerArea.textContent = `From your document:\n${answer}`;
+});
+
+function findAnswer(question, text) {
+    const sentences =
+        text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(sentence => sentence.trim()) || [];
+
+    if (/summarize|summary|main ideas|key points/i.test(question)) {
+        return sentences.slice(0, 3).join(" ");
+    }
+
+    const stopWords = new Set(
+        "what when where who why how is are was were the a an and or for from about".split(" ")
+    );
+
+    const keywords =
+        question.toLowerCase().match(/[a-z0-9]+/g)
+            ?.filter(word => word.length > 2 && !stopWords.has(word)) || [];
+
+    const rankedSentences = sentences
+        .map(sentence => ({
+            sentence,
+            score: keywords.filter(word =>
+                sentence.toLowerCase().includes(word)
+            ).length
+        }))
+        .sort((first, second) => second.score - first.score);
+
+    if (!rankedSentences.length || rankedSentences[0].score === 0) {
+        return "I couldn't find a clear answer. Try using words that appear in your document.";
+    }
+
+    return rankedSentences[0].sentence;
+}
