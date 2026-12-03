@@ -28,19 +28,24 @@
                     <span>Add study material</span>
                 </label>
 
-                <input id="document" type="file" accept=".txt,.md" hidden>
+                <input id="document" type="file" accept=".txt,.md,.pdf,application/pdf" hidden>
 
                 <button class="send-button" type="button" aria-label="Send question">↑</button>
             </div>
         </div>
-        <p id="file-name" class="file-name">No study material added yet</p>
+
+        <p id="file-name" class="file-name">
+            No study material added yet
+        </p>
+
         <nav class="quick-actions" aria-label="Study prompts">
             <button type="button">Summarize my notes</button>
             <button type="button">Explain a topic simply</button>
             <button type="button">Make a practice quiz</button>
         </nav>
     </main>
-    <script src="script.js"></script>
+
+    <script type="module" src="script.js"></script>
 </body>
 
 </html>
