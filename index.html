@@ -30,7 +30,7 @@
 
                 <input id="document" type="file" accept=".txt,.md,.pdf,application/pdf" hidden>
 
-                <button class="send-button" type="button" aria-label="Send question">↑</button>
+                <button id="send-button" class="send-button" type="button" aria-label="Send question">↑</button>
             </div>
         </div>
 
@@ -43,6 +43,8 @@
             <button type="button">Explain a topic simply</button>
             <button type="button">Make a practice quiz</button>
         </nav>
+
+        <section id="answer" class="answer" aria-live="polite"></section>
     </main>
 
     <script type="module" src="script.js"></script>
