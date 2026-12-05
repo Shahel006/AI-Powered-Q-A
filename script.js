@@ -56,7 +56,7 @@ documentInput.addEventListener("change", async () => {
     }
 });
 
-sendButton.addEventListener("click", () => {
+sendButton.addEventListener("click", async () => {
     const question = questionInput.value.trim();
 
     if (!documentText.trim()) {
@@ -69,38 +69,27 @@ sendButton.addEventListener("click", () => {
         return;
     }
 
-    const answer = findAnswer(question, documentText);
-    answerArea.textContent = `From your document:\n${answer}`;
+    answerArea.textContent = "Thinking...";
+
+    try {
+        const response = await fetch("/api/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ question, documentText })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not get an answer.");
+        }
+
+        answerArea.textContent = `From your document:\n\n${data.answer}`;
+    } catch (error) {
+        console.error(error);
+        answerArea.textContent =
+            "Could not connect to the AI. Make sure the server is running.";
+    }
 });
-
-function findAnswer(question, text) {
-    const sentences =
-        text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(sentence => sentence.trim()) || [];
-
-    if (/summarize|summary|main ideas|key points/i.test(question)) {
-        return sentences.slice(0, 3).join(" ");
-    }
-
-    const stopWords = new Set(
-        "what when where who why how is are was were the a an and or for from about".split(" ")
-    );
-
-    const keywords =
-        question.toLowerCase().match(/[a-z0-9]+/g)
-            ?.filter(word => word.length > 2 && !stopWords.has(word)) || [];
-
-    const rankedSentences = sentences
-        .map(sentence => ({
-            sentence,
-            score: keywords.filter(word =>
-                sentence.toLowerCase().includes(word)
-            ).length
-        }))
-        .sort((first, second) => second.score - first.score);
-
-    if (!rankedSentences.length || rankedSentences[0].score === 0) {
-        return "I couldn't find a clear answer. Try using words that appear in your document.";
-    }
-
-    return rankedSentences[0].sentence;
-}
