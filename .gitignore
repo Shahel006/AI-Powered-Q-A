@@ -1,0 +1,4 @@
+# This keeps those local files out of GitHub
+
+node_modules/
+.env
