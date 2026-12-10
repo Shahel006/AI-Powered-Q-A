@@ -93,3 +93,19 @@ sendButton.addEventListener("click", async () => {
             "Could not connect to the AI. Make sure the server is running.";
     }
 });
+
+document.querySelectorAll(".quick-actions button").forEach(button => {
+    button.addEventListener("click", () => {
+        const prompts = {
+            "Summarize my notes":
+                "Summarize the key ideas in my study material as clear bullet points.",
+            "Explain a topic simply":
+                "Explain the main topic in my study material in simple language, with an example.",
+            "Make a practice quiz":
+                "Create a 5-question practice quiz based only on my study material. Put the answer key at the end."
+        };
+
+        questionInput.value = prompts[button.textContent.trim()];
+        sendButton.click();
+    });
+});
