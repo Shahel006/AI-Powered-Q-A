@@ -8,9 +8,19 @@ const documentInput = document.getElementById("document");
 const fileName = document.getElementById("file-name");
 const questionInput = document.getElementById("question");
 const sendButton = document.getElementById("send-button");
+const resetButton = document.getElementById("reset-button");
 const answerArea = document.getElementById("answer");
 
 let documentText = "";
+
+resetButton.addEventListener("click", () => {
+    documentText = "";
+    documentInput.value = "";
+    questionInput.value = "";
+    fileName.textContent = "No study material added yet";
+    answerArea.textContent = "";
+    questionInput.focus();
+});
 
 documentInput.addEventListener("change", async () => {
     const selectedFile = documentInput.files[0];
@@ -21,6 +31,8 @@ documentInput.addEventListener("change", async () => {
         return;
     }
 
+    documentText = "";
+    answerArea.textContent = "";
     fileName.textContent = `Reading ${selectedFile.name}...`;
 
     try {
@@ -52,6 +64,7 @@ documentInput.addEventListener("change", async () => {
         }
     } catch (error) {
         console.error(error);
+        documentText = "";
         fileName.textContent = "Could not read this file.";
     }
 });
